@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TransferIQ · Terminal</title>
+<link rel="stylesheet" href="styles.css"/>
+<link rel="stylesheet" href="dashboard.css"/>
+</head>
+<body>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- SIDEBAR -->
+<aside class="side" id="side">
+  <div class="side-head">
+    <span class="brand-mark live">IQ</span>
+    <div>
+      <div style="font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1">TransferIQ</div>
+      <div style="font-family:var(--font-mono);font-size:10px;color:var(--ash-dim);letter-spacing:.12em">TERMINAL</div>
+    </div>
+  </div>
+  <nav class="side-nav">
+    <div class="grp">Markets</div>
+    <a href="#" class="active"><span class="ico">◉</span> Remittance index</a>
+    <a href="#compare"><span class="ico">⇄</span> Compare routes</a>
+    <a href="#crypto"><span class="ico">₿</span> Crypto engine</a>
+    <a href="#fx"><span class="ico">∿</span> Live FX terminal</a>
+    <div class="grp">Intelligence</div>
+    <a href="#arb"><span class="ico">⚡</span> Arbitrage scanner</a>
+    <a href="#trust"><span class="ico">★</span> Trust scores</a>
+    <a href="#alerts"><span class="ico">◔</span> Alerts</a>
+    <a href="#hist"><span class="ico">▦</span> Historical data</a>
+    <div class="grp">Account</div>
+    <a href="#"><span class="ico">⚙</span> Settings</a>
+    <a href="#"><span class="ico">⌘</span> API keys</a>
+  </nav>
+  <div class="side-foot">
+    <a href="index.html" class="side-nav" style="display:flex;align-items:center;gap:11px;padding:10px 12px;color:var(--ash);font-size:14px">
+      <span class="ico" style="font-family:var(--font-mono);font-size:12px;width:18px;text-align:center">←</span> Back to site
+    </a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <button class="icon-btn menu" id="menuBtn" aria-label="Menu">≡</button>
+    <span class="crumb">terminal / <b>remittance index</b></span>
+    <div class="right">
+      <div class="search">
+        <span style="color:var(--ash-dim)">⌕</span>
+        <input type="text" placeholder="Search corridors, providers"/>
+        <span class="k">/</span>
+      </div>
+      <button class="icon-btn" aria-label="Alerts">◔</button>
+      <div class="avatar">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI_5WZlCZUR4CI0NwXhesf8nqwFvezWLli64qnfpv7S7Z1V9Kpg94ViMEaUwTx_8nZzv4aHRzmS8E2Zcut972fsJDBcnBAKEMF_lwhRZq4A5tgWceL5R-iuReDvO88fC5jDVlncaSHynKgC26tMMndhktqQ2Hvw4yopAeza2oNvpHQgySP_koURvqyM1s6iwFouNk_vZYi_4w7i6kPIbGAEVYXdWreaTRSwNqineclrdA_Umj_SNROUZziYkGB1grPkLNedxwGhkoW" alt="Account"/>
+      </div>
+    </div>
+  </header>
+
+  <!-- live ticker reused as terminal spine -->
+  <div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+
+  <div class="content">
+
+    <div class="dash-row">
+      <div>
+        <div class="sub">Global remittance index</div>
+        <h1>Live corridor benchmark</h1>
+      </div>
+      <span class="live-badge">LIVE · updated 8s ago</span>
+    </div>
+
+    <!-- GLOBAL REMITTANCE INDEX -->
+    <section class="grid idx-grid" style="margin-bottom:16px" id="index">
+      <!-- USD NGN -->
+      <article class="idx">
+        <div class="idx-top">
+          <span class="pair">USD → NGN</span>
+          <span class="chg pos mono">▲ 0.42%</span>
+        </div>
+        <div class="idx-rate mono">1,620<small>.40</small></div>
+        <div class="idx-meta">
+          <div class="l"><span>Best</span><b class="best mono">Binance · 1,620</b></div>
+          <div class="l"><span>Worst</span><b class="worst mono">Bank · 1,512</b></div>
+          <div class="l"><span>Spread</span><b class="mono warn">6.7%</b></div>
+        </div>
+        <div class="idx-spark">
+          <i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:62%"></i><i class="up" style="height:70%"></i><i class="up" style="height:85%"></i><i class="up" style="height:78%"></i>
+        </div>
+      </article>
+      <!-- USD BRL -->
+      <article class="idx">
+        <div class="idx-top">
+          <span class="pair">USD → BRL</span>
+          <span class="chg pos mono">▲ 0.12%</span>
+        </div>
+        <div class="idx-rate mono">5.04<small>21</small></div>
+        <div class="idx-meta">
+          <div class="l"><span>Best</span><b class="best mono">Revolut · 5.041</b></div>
+          <div class="l"><span>Worst</span><b class="worst mono">PayPal · 4.78</b></div>
+          <div class="l"><span>Live savings</span><b class="mono pos">$39.30</b></div>
+        </div>
+        <div class="idx-spark">
+          <i style="height:50%"></i><i style="height:46%"></i><i style="height:58%"></i><i style="height:54%"></i><i class="up" style="height:64%"></i><i class="up" style="height:60%"></i><i class="up" style="height:72%"></i>
+        </div>
+      </article>
+      <!-- USD EUR -->
+      <article class="idx">
+        <div class="idx-top">
+          <span class="pair">USD → EUR</span>
+          <span class="chg neg mono">▼ 0.08%</span>
+        </div>
+        <div class="idx-rate mono">0.92<small>15</small></div>
+        <div class="idx-meta">
+          <div class="l"><span>Best</span><b class="best mono">Wise · 0.9215</b></div>
+          <div class="l"><span>Worst</span><b class="worst mono">Bank · 0.889</b></div>
+          <div class="l"><span>Spread</span><b class="mono warn">3.5%</b></div>
+        </div>
+        <div class="idx-spark">
+          <i style="height:60%"></i><i style="height:64%"></i><i style="height:55%"></i><i style="height:58%"></i><i style="height:50%"></i><i style="height:54%"></i><i class="up" style="height:48%"></i>
+        </div>
+      </article>
+      <!-- GBP NGN -->
+      <article class="idx">
+        <div class="idx-top">
+          <span class="pair">GBP → NGN</span>
+          <span class="chg pos mono">▲ 0.66%</span>
+        </div>
+        <div class="idx-rate mono">2,041<small>.10</small></div>
+        <div class="idx-meta">
+          <div class="l"><span>Best route</span><b class="best mono">USDT · Tron</b></div>
+          <div class="l"><span>Worst</span><b class="worst mono">MoneyGram</b></div>
+          <div class="l"><span>Spread</span><b class="mono warn">5.1%</b></div>
+        </div>
+        <div class="idx-spark">
+          <i style="height:42%"></i><i style="height:50%"></i><i style="height:58%"></i><i class="up" style="height:66%"></i><i class="up" style="height:74%"></i><i class="up" style="height:82%"></i><i class="up" style="height:90%"></i>
+        </div>
+      </article>
+    </section>
+
+    <!-- COMPARE + TRUE COST -->
+    <section class="grid split-2" style="margin-bottom:16px" id="compare">
+      <!-- routes -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="t">Comparison engine</div>
+            <h2>Routes · USD → NGN · $1,000</h2>
+          </div>
+          <button class="act">Sort: best ⌄</button>
+        </div>
+        <div class="routes">
+          <div class="route best">
+            <span class="badge" style="background:#f3ba2f">B</span>
+            <div>
+              <div class="name">USDT via Tron <span class="flag">Best</span></div>
+              <div class="tags"><span>USDT · TRC20</span><span class="risk">risk 9.2</span><span>2 min</span></div>
+            </div>
+            <div class="amt"><div class="big mono">₦1,620,000</div><div class="fee mono">cost $0.85</div></div>
+          </div>
+          <div class="route">
+            <span class="badge" style="background:#9ee7ff">W</span>
+            <div>
+              <div class="name">Wise</div>
+              <div class="tags"><span>bank · ACH</span><span class="risk">risk 9.6</span><span>1 day</span></div>
+            </div>
+            <div class="amt"><div class="big mono">₦1,598,000</div><div class="fee mono">cost $12.50</div></div>
+          </div>
+          <div class="route">
+            <span class="badge" style="background:#191c1f;color:#fff">R</span>
+            <div>
+              <div class="name">Revolut</div>
+              <div class="tags"><span>wallet</span><span class="risk">risk 9.1</span><span>4 hr</span></div>
+            </div>
+            <div class="amt"><div class="big mono">₦1,591,400</div><div class="fee mono">$0 + spread</div></div>
+          </div>
+          <div class="route">
+            <span class="badge" style="background:#6ea8ff">X</span>
+            <div>
+              <div class="name">Remitly</div>
+              <div class="tags"><span>cash pickup</span><span class="risk">risk 8.7</span><span>mins</span></div>
+            </div>
+            <div class="amt"><div class="big mono">₦1,576,200</div><div class="fee mono">cost $3.99</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- true cost calculator -->
+      <div class="card" id="calc">
+        <div class="card-head">
+          <div>
+            <div class="t">True cost calculator</div>
+            <h2>Effective cost</h2>
+          </div>
+        </div>
+        <div class="calc-form">
+          <label>Amount (USD)
+            <input type="text" value="1,000.00" id="amt"/>
+          </label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <label>From <select><option>United States</option><option>United Kingdom</option><option>Eurozone</option></select></label>
+            <label>To <select><option>Nigeria</option><option>Brazil</option><option>India</option></select></label>
+          </div>
+        </div>
+        <div class="calc-cost">
+          <div class="l"><span>Transfer fee</span><b class="mono">$5.00</b></div>
+          <div class="l"><span>FX spread</span><b class="mono">$18.40</b></div>
+          <div class="l"><span>Network fee</span><b class="mono">$2.10</b></div>
+          <div class="l"><span>Withdrawal fee</span><b class="mono">$3.00</b></div>
+          <div class="l"><span>Receiving fee</span><b class="mono">$6.25</b></div>
+          <div class="l total"><span>Actual cost</span><b class="mono">$34.75</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRYPTO ENGINE -->
+    <section class="card" style="margin-bottom:16px" id="crypto">
+      <div class="card-head">
+        <div>
+          <div class="t">Crypto transfer engine</div>
+          <h2>Stablecoin routes by chain</h2>
+        </div>
+        <button class="act">USDT ⌄</button>
+      </div>
+      <div class="routes">
+        <div class="route best">
+          <span class="badge" style="background:#ff060a;color:#fff">T</span>
+          <div>
+            <div class="name">USDT · Tron <span class="flag">Cheapest</span></div>
+            <div class="tags"><span>TRC20</span><span class="risk">2 min</span></div>
+          </div>
+          <div class="amt"><div class="big mono">₦1,620,000</div><div class="fee mono">net $0.85</div></div>
+        </div>
+        <div class="route">
+          <span class="badge" style="background:#9945ff;color:#fff">S</span>
+          <div>
+            <div class="name">USDC · Solana</div>
+            <div class="tags"><span>SPL</span><span class="risk">~30 sec</span></div>
+          </div>
+          <div class="amt"><div class="big mono">₦1,618,900</div><div class="fee mono">net $1.10</div></div>
+        </div>
+        <div class="route">
+          <span class="badge" style="background:#0052ff;color:#fff">B</span>
+          <div>
+            <div class="name">USDC · Base</div>
+            <div class="tags"><span>L2</span><span class="risk">~1 min</span></div>
+          </div>
+          <div class="amt"><div class="big mono">₦1,617,400</div><div class="fee mono">net $1.40</div></div>
+        </div>
+        <div class="route">
+          <span class="badge" style="background:#627eea;color:#fff">E</span>
+          <div>
+            <div class="name">USDT · Ethereum</div>
+            <div class="tags"><span>ERC20</span><span class="risk">~3 min</span></div>
+          </div>
+          <div class="amt"><div class="big mono">₦1,602,500</div><div class="fee mono warn">net $9.20</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARBITRAGE + TRUST -->
+    <section class="grid split-2" style="margin-bottom:16px">
+      <div class="card" id="arb">
+        <div class="card-head">
+          <div>
+            <div class="t">Arbitrage scanner</div>
+            <h2>Live rate gaps</h2>
+          </div>
+          <span class="flag">3 active</span>
+        </div>
+        <div class="arb">
+          <div class="row">
+            <span class="pair">USD → NGN</span>
+            <span class="gap mono">+1.56%</span>
+            <span class="detail">Binance ₦1,620 vs Wise ₦1,595</span>
+            <span class="save mono">+₦25,000 / $1k</span>
+          </div>
+          <div class="row">
+            <span class="pair">GBP → NGN</span>
+            <span class="gap mono">+1.12%</span>
+            <span class="detail">USDT·Tron vs MoneyGram</span>
+            <span class="save mono">+₦18,400 / £1k</span>
+          </div>
+          <div class="row">
+            <span class="pair">USD → BRL</span>
+            <span class="gap mono">+0.78%</span>
+            <span class="detail">Revolut vs PayPal</span>
+            <span class="save mono">+R$41 / $1k</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="trust">
+        <div class="card-head">
+          <div>
+            <div class="t">Trust score</div>
+            <h2>Binance · overall</h2>
+          </div>
+          <span class="flag">9.2 / 10</span>
+        </div>
+        <div class="trust">
+          <div class="bars">
+            <div class="bar"><span>Transparency</span><span class="track"><span class="fill" style="width:94%"></span></span><b>9.4</b></div>
+            <div class="bar"><span>Reliability</span><span class="track"><span class="fill" style="width:91%"></span></span><b>9.1</b></div>
+            <div class="bar"><span>Regulatory</span><span class="track"><span class="fill" style="width:86%"></span></span><b>8.6</b></div>
+            <div class="bar"><span>Satisfaction</span><span class="track"><span class="fill" style="width:90%"></span></span><b>9.0</b></div>
+            <div class="bar"><span>Liquidity</span><span class="track"><span class="fill" style="width:97%"></span></span><b>9.7</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORICAL + ALERTS -->
+    <section class="grid split-hist" id="hist">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="t">Historical analytics</div>
+            <h2>USD/NGN · cost trend</h2>
+          </div>
+          <div class="hist">
+            <div class="tabs">
+              <button class="active">90D</button>
+              <button>1Y</button>
+              <button>5Y</button>
+            </div>
+          </div>
+        </div>
+        <div class="chart">
+          <div class="bar"><i style="height:42%"></i></div>
+          <div class="bar"><i style="height:50%"></i></div>
+          <div class="bar"><i style="height:46%"></i></div>
+          <div class="bar"><i style="height:58%"></i></div>
+          <div class="bar"><i style="height:54%"></i></div>
+          <div class="bar"><i style="height:64%"></i></div>
+          <div class="bar"><i style="height:60%"></i></div>
+          <div class="bar"><i style="height:72%"></i></div>
+          <div class="bar"><i style="height:68%"></i></div>
+          <div class="bar now"><i style="height:88%"></i></div>
+          <div class="bar proj"><i style="height:82%"></i></div>
+          <div class="bar proj"><i style="height:78%"></i></div>
+        </div>
+        <div class="chart-x"><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Now</span><span>Proj</span></div>
+      </div>
+
+      <div class="card" id="alerts">
+        <div class="card-head">
+          <div>
+            <div class="t">Alerts</div>
+            <h2>Your watch rules</h2>
+          </div>
+          <button class="act">+ New</button>
+        </div>
+        <div class="alerts">
+          <div class="alert on">
+            <span class="tog"></span>
+            <div class="txt"><span class="mono">USD → NGN</span> above <span class="mono">1,650</span><small>Notify by push + email</small></div>
+          </div>
+          <div class="alert on">
+            <span class="tog"></span>
+            <div class="txt"><span class="mono">USDT fee</span> below <span class="mono">$1.00</span><small>Across all chains</small></div>
+          </div>
+          <div class="alert">
+            <span class="tog"></span>
+            <div class="txt">When <span class="mono">Wise</span> beats <span class="mono">Binance</span><small>USD → NGN corridor</small></div>
+          </div>
+          <div class="alert on">
+            <span class="tog"></span>
+            <div class="txt"><span class="mono">USD → BRL</span> reaches <span class="mono">5.10</span><small>Target rate</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- mobile bottom nav -->
+<nav class="botnav">
+  <a href="#index" class="active"><span class="ico">◉</span> Index</a>
+  <a href="#compare"><span class="ico">⇄</span> Compare</a>
+  <a href="#crypto"><span class="ico">₿</span> Crypto</a>
+  <a href="#arb"><span class="ico">⚡</span> Arb</a>
+  <a href="#alerts"><span class="ico">◔</span> Alerts</a>
+</nav>
+
+<script>
+  // drawer
+  const side = document.getElementById('side');
+  const scrim = document.getElementById('scrim');
+  const menuBtn = document.getElementById('menuBtn');
+  const open = () => { side.classList.add('open'); scrim.classList.add('show'); };
+  const close = () => { side.classList.remove('open'); scrim.classList.remove('show'); };
+  menuBtn.addEventListener('click', open);
+  scrim.addEventListener('click', close);
+  side.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (innerWidth < 1024) close(); }));
+
+  // alert toggles
+  document.querySelectorAll('.alert').forEach(a => {
+    a.querySelector('.tog').addEventListener('click', () => a.classList.toggle('on'));
+  });
+
+  // ticker
+  const corridors = [
+    { pair: 'USD→NGN', rate: '1,620.40', d: +0.42, prov: 'Binance' },
+    { pair: 'USD→BRL', rate: '5.0421',   d: +0.12, prov: 'Revolut' },
+    { pair: 'USD→EUR', rate: '0.9215',   d: -0.08, prov: 'Wise' },
+    { pair: 'GBP→NGN', rate: '2,041.10', d: +0.66, prov: 'USDT·Tron' },
+    { pair: 'USD→INR', rate: '83.24',    d: -0.05, prov: 'Wise' },
+    { pair: 'EUR→NGN', rate: '1,758.90', d: +0.31, prov: 'OKX' },
+    { pair: 'USD→PHP', rate: '58.12',    d: +0.09, prov: 'Remitly' },
+    { pair: 'USD→KES', rate: '129.05',   d: -0.14, prov: 'USDC·Base' },
+  ];
+  const tickEl = c => {
+    const up = c.d >= 0;
+    return `<span class="tick"><span class="pair">${c.pair}</span><span class="rate mono">${c.rate}</span><span class="delta mono ${up?'pos':'neg'}">${up?'▲':'▼'} ${Math.abs(c.d).toFixed(2)}%</span><span class="prov">${c.prov}</span></span>`;
+  };
+  const seq = corridors.map(tickEl).join('');
+  document.getElementById('tickerTrack').innerHTML = seq + seq;
+
+  // gentle live tick on index rates
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      document.querySelectorAll('.idx-rate').forEach(el => {
+        // subtle flash to imply live update
+        el.style.color = 'var(--mint)';
+        setTimeout(() => el.style.color = '', 220);
+      });
+    }, 4000);
+  }
+</script>
+</body>
+</html>

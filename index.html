@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TransferIQ — Real-Time Global Money Transfer Intelligence</title>
+<meta name="description" content="Compare Wise, Revolut, PayPal, Binance P2P, USDT, banks, and crypto routes across 100+ providers in real time. Know exactly how much your recipient receives before you send."/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark live">IQ</span>
+      <span>TransferIQ</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#compare">Compare</a>
+      <a href="#crypto">Crypto routes</a>
+      <a href="#terminal">Live FX</a>
+      <a href="#providers">Providers</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#api">API</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="dashboard.html" class="btn btn-primary btn-sm">Open terminal</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#compare">Compare</a>
+  <a href="#crypto">Crypto routes</a>
+  <a href="#terminal">Live FX</a>
+  <a href="#providers">Providers</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#api">API</a>
+  <a href="dashboard.html" class="btn btn-primary">Open terminal</a>
+</div>
+
+<!-- LIVE TICKER (signature) -->
+<div class="ticker" aria-label="Live remittance index">
+  <div class="ticker-track" id="tickerTrack">
+    <!-- duplicated in JS for seamless loop -->
+  </div>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">Remittance intelligence terminal</p>
+        <h1>Find the cheapest way to send money <em>anywhere</em>.</h1>
+        <p class="hero-sub">
+          Compare Wise, Revolut, PayPal, Binance P2P, USDT, banks, money transfer operators, and crypto exchanges in real time. Know exactly how much your recipient receives before you send.
+        </p>
+        <div class="hero-actions">
+          <a href="dashboard.html" class="btn btn-primary">Compare rates now</a>
+          <a href="#terminal" class="btn btn-ghost">View live FX index</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="v mono">100+</div><div class="l">Providers scanned</div></div>
+          <div><div class="v mono">7</div><div class="l">Networks for stablecoins</div></div>
+          <div><div class="v mono">&lt;1s</div><div class="l">True-cost resolution</div></div>
+        </div>
+      </div>
+
+      <!-- hero terminal: true-cost reveal -->
+      <div class="terminal" id="terminal-hero">
+        <div class="terminal-bar">
+          <span class="dot g"></span><span class="dot"></span><span class="dot"></span>
+          <span class="title">best-route · usd → ngn</span>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <div class="terminal-body">
+          <div class="tquery">
+            Sending <b>$1,000.00</b> <span class="arrow">→</span> <b>Nigeria</b>
+          </div>
+
+          <div class="troute best">
+            <span class="badge" style="background:#f3ba2f">B</span>
+            <div>
+              <div class="name">USDT via Tron <span class="tflag">Best route</span></div>
+              <div class="meta">settles 2 min · risk 9.2</div>
+            </div>
+            <div class="amt">
+              <div class="big mono">₦1,620,000</div>
+              <div class="fee mono">cost $0.85</div>
+            </div>
+          </div>
+
+          <div class="troute">
+            <span class="badge" style="background:#9ee7ff">W</span>
+            <div>
+              <div class="name">Wise</div>
+              <div class="meta">settles 1 day · risk 9.6</div>
+            </div>
+            <div class="amt">
+              <div class="big mono">₦1,598,000</div>
+              <div class="fee mono">cost $12.50</div>
+            </div>
+          </div>
+
+          <div class="troute">
+            <span class="badge" style="background:#191c1f;color:#fff">R</span>
+            <div>
+              <div class="name">Revolut</div>
+              <div class="meta">settles 4 hr · risk 9.1</div>
+            </div>
+            <div class="amt">
+              <div class="big mono">₦1,591,400</div>
+              <div class="fee mono">cost $0.00 + spread</div>
+            </div>
+          </div>
+
+          <div class="tsaving">
+            <span>Best route saves the recipient</span>
+            <span class="v mono">+₦22,000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM: TRUE COST -->
+  <section class="section alt" id="compare">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The core problem</p>
+        <h2>A transfer that looks cheaper often costs more.</h2>
+        <p>Most providers advertise low fees while hiding the real cost inside the exchange rate. "Fee = $5" tells you almost nothing. TransferIQ resolves the effective cost across every layer.</p>
+      </div>
+
+      <div class="coststack">
+        <div class="row"><span class="label"><span class="ix">01</span> Transfer fee</span><span class="val mono">$5.00</span></div>
+        <div class="row"><span class="label"><span class="ix">02</span> FX spread</span><span class="val mono">$18.40</span></div>
+        <div class="row"><span class="label"><span class="ix">03</span> Network fee</span><span class="val mono">$2.10</span></div>
+        <div class="row"><span class="label"><span class="ix">04</span> Withdrawal fee</span><span class="val mono">$3.00</span></div>
+        <div class="row"><span class="label"><span class="ix">05</span> Receiving / intermediary</span><span class="val mono">$6.25</span></div>
+        <div class="row total"><span class="label">Actual cost</span><span class="val mono">$34.75</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps from amount to the best route.</h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="n">STEP 01</span>
+          <h3>Enter the transfer</h3>
+          <p>Sending country, receiving country, and amount. For example, United States to Brazil, $1,000.</p>
+          <div class="chips">
+            <span class="chip">From</span><span class="chip">To</span><span class="chip">Amount</span>
+          </div>
+        </article>
+        <article class="step">
+          <span class="n">STEP 02</span>
+          <h3>Scan every rail</h3>
+          <p>TransferIQ queries traditional operators, crypto exchanges, stablecoins, and banking networks at once.</p>
+          <div class="chips">
+            <span class="chip">Wise</span><span class="chip crypto">USDT</span><span class="chip bank">PIX</span><span class="chip">+97 more</span>
+          </div>
+        </article>
+        <article class="step">
+          <span class="n">STEP 03</span>
+          <h3>Get ranked results</h3>
+          <p>Recipient amount, total fees, FX spread, arrival time, and a route risk score, ordered by what lands most.</p>
+          <div class="chips">
+            <span class="chip">Cheapest</span><span class="chip">Fastest</span><span class="chip">Safest</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROVIDER COVERAGE -->
+  <section class="section alt" id="providers">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Coverage</p>
+        <h2>One scan across four worlds of money movement.</h2>
+        <p>Traditional operators, crypto exchanges, stablecoins on seven chains, and the underlying banking networks, compared on a single screen.</p>
+      </div>
+      <div class="coverage">
+        <div class="covgroup">
+          <h4>Traditional providers</h4>
+          <div class="covgrid">
+            <span>Wise</span><span>Revolut</span><span>PayPal</span><span>OFX</span><span>Western Union</span><span>Remitly</span><span>MoneyGram</span><span>Xoom</span>
+          </div>
+        </div>
+        <div class="covgroup">
+          <h4>Crypto &amp; stablecoins</h4>
+          <div class="covgrid">
+            <span>Binance</span><span>Coinbase</span><span>OKX</span><span>Bybit</span><span>Kraken</span><span>USDT</span><span>USDC</span><span>DAI</span>
+          </div>
+        </div>
+        <div class="covgroup">
+          <h4>Banking routes</h4>
+          <div class="covgrid">
+            <span>SWIFT</span><span>SEPA</span><span>ACH</span><span>PIX</span><span>Faster Payments</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRYPTO ENGINE -->
+  <section class="section" id="crypto">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Crypto transfer engine</p>
+        <h2>Stablecoin routes, priced by chain.</h2>
+        <p>Compare USDT, USDC, and DAI across Ethereum, Tron, Solana, Base, Polygon, Arbitrum, and BNB Chain. The cheapest chain often beats every bank.</p>
+      </div>
+      <div class="fgrid">
+        <article class="fcard">
+          <span class="ic">USDT · TRON</span>
+          <h3>Crypto route</h3>
+          <p>The same $1,000, sent as USDT over Tron, with near-zero network cost and two-minute settlement.</p>
+          <div class="demo">
+            <div class="l"><span>Cost</span><b class="mono pos">$0.85</b></div>
+            <div class="l"><span>Settlement</span><b class="mono">2 minutes</b></div>
+            <div class="l"><span>Recipient gets</span><b class="mono">₦1,620,000</b></div>
+          </div>
+        </article>
+        <article class="fcard">
+          <span class="ic">BANK · WISE</span>
+          <h3>Traditional route</h3>
+          <p>The same transfer through a leading operator, with a higher effective cost and a full day to settle.</p>
+          <div class="demo">
+            <div class="l"><span>Cost</span><b class="mono warn">$12.50</b></div>
+            <div class="l"><span>Settlement</span><b class="mono">1 day</b></div>
+            <div class="l"><span>Recipient gets</span><b class="mono">₦1,598,000</b></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE FX TERMINAL + FEATURES -->
+  <section class="section alt" id="terminal">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Live FX terminal · professional mode</p>
+        <h2>For people who move money for a living.</h2>
+        <p>Built for traders and treasury teams: live mid-market rates, provider spreads, and an arbitrage scanner that flags gaps between rails the moment they open.</p>
+      </div>
+      <div class="fgrid three">
+        <article class="fcard">
+          <span class="ic">ARBITRAGE</span>
+          <h3>Arbitrage scanner</h3>
+          <p>Detects when one rail diverges from the mid-market rate enough to move on.</p>
+          <div class="demo">
+            <div class="l"><span>Binance P2P NGN</span><b class="mono">₦1,620</b></div>
+            <div class="l"><span>Wise rate</span><b class="mono">₦1,595</b></div>
+            <div class="l"><span>Gap</span><b class="mono pos">1.56%</b></div>
+            <div class="l"><span>On $1,000</span><b class="mono pos">+₦25,000</b></div>
+          </div>
+        </article>
+        <article class="fcard">
+          <span class="ic">SCORE</span>
+          <h3>Trust score</h3>
+          <p>Every provider is rated on transparency, reliability, regulation, satisfaction, and liquidity.</p>
+          <div class="demo">
+            <div class="l"><span>Transparency</span><b class="mono">9.4</b></div>
+            <div class="l"><span>Reliability</span><b class="mono">9.1</b></div>
+            <div class="l"><span>Liquidity</span><b class="mono">8.9</b></div>
+            <div class="l"><span>Overall</span><b class="mono pos">9.2 / 10</b></div>
+          </div>
+        </article>
+        <article class="fcard">
+          <span class="ic">ALERTS</span>
+          <h3>Rate alerts</h3>
+          <p>Set a target and get notified the moment a corridor or route crosses it.</p>
+          <div class="demo">
+            <div class="l"><span>USD → NGN above</span><b class="mono">1,650</b></div>
+            <div class="l"><span>USDT fee below</span><b class="mono">$1.00</b></div>
+            <div class="l"><span>Wise beats Binance</span><b class="mono warn">watch</b></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Pricing</p>
+        <h2>Free to compare. Pay when you go pro.</h2>
+      </div>
+      <div class="pricing">
+        <article class="plan">
+          <h3>Free</h3>
+          <div class="price mono">$0</div>
+          <p style="color:var(--ash);font-size:.9rem">Compare any corridor, anytime.</p>
+          <ul>
+            <li>Live route comparison</li>
+            <li>Crypto &amp; stablecoin routes</li>
+            <li>True-cost breakdown</li>
+          </ul>
+          <a href="dashboard.html" class="btn btn-ghost btn-block">Open terminal</a>
+        </article>
+        <article class="plan feature">
+          <h3>Pro</h3>
+          <div class="price mono">$9<span> /mo</span></div>
+          <p style="color:var(--ash);font-size:.9rem">For frequent senders and traders.</p>
+          <ul>
+            <li>Unlimited comparisons</li>
+            <li>Advanced analytics</li>
+            <li>Historical data</li>
+            <li>Provider ranking</li>
+            <li>Fee &amp; rate alerts</li>
+          </ul>
+          <a href="dashboard.html" class="btn btn-primary btn-block">Start Pro</a>
+        </article>
+        <article class="plan">
+          <h3>Business</h3>
+          <div class="price mono">$29<span> /mo</span></div>
+          <p style="color:var(--ash);font-size:.9rem">For treasury and fintech teams.</p>
+          <ul>
+            <li>Treasury dashboard</li>
+            <li>API access</li>
+            <li>Multi-user access</li>
+            <li>Export reports</li>
+          </ul>
+          <a href="#api" class="btn btn-ghost btn-block">View API</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- API -->
+  <section class="section alt" id="api">
+    <div class="container">
+      <div class="apiwrap">
+        <div>
+          <p class="eyebrow">Developer API</p>
+          <h2 style="font-size:clamp(1.8rem,5vw,2.6rem);margin:14px 0">Route intelligence, one call away.</h2>
+          <p style="color:var(--ash)">Banks and fintechs can query the best route programmatically and pass real savings to their own users. One endpoint, a ranked answer.</p>
+          <a href="#pricing" class="btn btn-ghost" style="margin-top:24px">See Business plan</a>
+        </div>
+        <div class="codeblock">
+          <div class="bar"><span class="verb">GET</span><span class="m">/v1/best-route</span></div>
+          <pre><span class="c"># request</span>
+{
+  <span class="k">"from"</span>: <span class="s">"USD"</span>,
+  <span class="k">"to"</span>: <span class="s">"NGN"</span>,
+  <span class="k">"amount"</span>: <span class="s">1000</span>
+}
+
+<span class="c"># response</span>
+{
+  <span class="k">"best_provider"</span>: <span class="s">"Binance"</span>,
+  <span class="k">"recipient_gets"</span>: <span class="s">"1620000"</span>,
+  <span class="k">"fee"</span>: <span class="s">"1.20"</span>,
+  <span class="k">"time"</span>: <span class="s">"3 minutes"</span>
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="panel" style="padding:40px 28px;text-align:center;display:grid;gap:20px;place-items:center">
+        <p class="eyebrow">Stop opening 12 tabs</p>
+        <h2 style="font-size:clamp(1.6rem,5vw,2.3rem);max-width:18ch">Know the best route before you send a cent.</h2>
+        <a href="dashboard.html" class="btn btn-primary">Compare rates now</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="index.html"><span class="brand-mark">IQ</span><span>TransferIQ</span></a>
+        <p>Real-time global money transfer intelligence. Comparison estimates only; confirm the final quote with each provider before sending.</p>
+      </div>
+      <div>
+        <h5>Product</h5>
+        <a href="dashboard.html">Compare</a>
+        <a href="#terminal">Live FX</a>
+        <a href="#crypto">Crypto routes</a>
+        <a href="#providers">Providers</a>
+      </div>
+      <div>
+        <h5>Data</h5>
+        <a href="#">Historical data</a>
+        <a href="#">Alerts</a>
+        <a href="#api">API</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="#">About</a>
+        <a href="#">Security</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 TransferIQ. All rights reserved.</span>
+      <span class="mono">Mid-market data refreshes continuously.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  const t = document.getElementById('navToggle');
+  const m = document.getElementById('mobileMenu');
+  t.addEventListener('click', () => {
+    const open = m.classList.toggle('open');
+    t.classList.toggle('open', open);
+    t.setAttribute('aria-expanded', String(open));
+  });
+  m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    m.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false');
+  }));
+
+  // build the live ticker
+  const corridors = [
+    { pair: 'USD→NGN', rate: '1,620.40', d: +0.42, prov: 'Binance' },
+    { pair: 'USD→BRL', rate: '5.0421',   d: +0.12, prov: 'Revolut' },
+    { pair: 'USD→EUR', rate: '0.9215',   d: -0.08, prov: 'Wise' },
+    { pair: 'GBP→NGN', rate: '2,041.10', d: +0.66, prov: 'USDT·Tron' },
+    { pair: 'USD→INR', rate: '83.24',    d: -0.05, prov: 'Wise' },
+    { pair: 'EUR→NGN', rate: '1,758.90', d: +0.31, prov: 'OKX' },
+    { pair: 'USD→PHP', rate: '58.12',    d: +0.09, prov: 'Remitly' },
+    { pair: 'USD→KES', rate: '129.05',   d: -0.14, prov: 'USDC·Base' },
+  ];
+  function tickEl(c) {
+    const up = c.d >= 0;
+    return `<span class="tick">
+      <span class="pair">${c.pair}</span>
+      <span class="rate mono">${c.rate}</span>
+      <span class="delta mono ${up?'pos':'neg'}">${up?'▲':'▼'} ${Math.abs(c.d).toFixed(2)}%</span>
+      <span class="prov">${c.prov}</span>
+    </span>`;
+  }
+  const seq = corridors.map(tickEl).join('');
+  document.getElementById('tickerTrack').innerHTML = seq + seq; // duplicate for seamless loop
+</script>
+</body>
+</html>
